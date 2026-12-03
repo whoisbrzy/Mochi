@@ -30,7 +30,6 @@ function App(){
  const saveItem=(item:Item)=>{setItems(curr=>editing?curr.map(x=>x.id===item.id?item:x):[item,...curr]);setModal(null);setEditing(null);setToast(editing?'Changes saved':'Added to your garden')};
  const remove=(id:string)=>{setItems(curr=>curr.filter(x=>x.id!==id));setMenu(null);setToast('Removed from your garden')};
  const saveCollection=(c:Collection)=>{setCollections(curr=>[...curr,c]);setModal(null);setToast('Collection created')};
- const title=page==='Overview'?'Your little corner':page;
  return <div className="app-shell">
   <aside className={`sidebar ${mobile?'sidebar-open':''}`}><div className="brand"><div className="brand-mark"><Flower2 size={21}/></div><span>mochi</span><span className="brand-dot">.</span></div>
    <div className="side-label">YOUR SPACE</div><nav>{nav.map(({name,icon:Icon})=><button key={name} onClick={()=>{setPage(name);setCollectionFilter('');setQuery('');setMobile(false)}} className={`nav-item ${page===name?'active':''}`}><Icon size={17} strokeWidth={1.8}/><span>{name}</span>{name==='Thoughts'&&<small>{items.filter(i=>i.kind==='Thought').length}</small>}</button>)}</nav>
